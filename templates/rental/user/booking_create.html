@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Book {{ car.brand }} {{ car.name }}</h2>
+
+<div class="mb-3">
+  <p><strong>Rate:</strong> ₹{{ car.daily_rate }} / day</p>
+</div>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-success">Create Booking</button>
+</form>
+{% endblock %}
+
+

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Available Cars</h2>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-4">
+    <input type="text" name="q" value="{{ request.GET.q }}" class="form-control" placeholder="Search by brand or name">
+  </div>
+  <div class="col-md-3">
+    <select name="fuel" class="form-select">
+      <option value="">All fuel types</option>
+      <option value="PETROL">Petrol</option>
+      <option value="DIESEL">Diesel</option>
+      <option value="EV">Electric</option>
+      <option value="CNG">CNG</option>
+    </select>
+  </div>
+  <div class="col-md-2">
+    <button type="submit" class="btn btn-primary w-100">Filter</button>
+  </div>
+</form>
+
+<div class="row">
+  {% for car in cars %}
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        {% if car.image %}
+          <img src="{{ car.image.url }}" class="card-img-top" alt="{{ car }}">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ car.brand }} {{ car.name }}</h5>
+          <p class="card-text">
+            ₹{{ car.daily_rate }} / day<br>
+            Seats: {{ car.seat_count }} | Fuel: {{ car.get_fuel_type_display }}
+          </p>
+          <a href="{% url 'car_detail' car.pk %}" class="btn btn-sm btn-outline-primary">View &amp; Book</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>No cars found.</p>
+  {% endfor %}
+</div>
+
+<nav aria-label="Car pagination">
+  <ul class="pagination">
+    {% if cars.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ cars.previous_page_number }}">Previous</a>
+      </li>
+    {% endif %}
+    <li class="page-item disabled">
+      <span class="page-link">Page {{ cars.number }} of {{ cars.paginator.num_pages }}</span>
+    </li>
+    {% if cars.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ cars.next_page_number }}">Next</a>
+      </li>
+    {% endif %}
+  </ul>
+</nav>
+{% endblock %}
+
+
